@@ -23,11 +23,19 @@ and viewing citizen service requests.
 python app.py
 ```
 
+## Website
+
+Visit the [CitizenConnect landing page](https://shanconsult1987.github.io/citizenconnect/).
+GitHub Pages publishes `index.html` from the root of the `main` branch.
+The website introduces the project; submitting and viewing requests requires
+running the Python application locally.
+
 ## Project structure
 
 ```text
 CitizenConnect/
 ├── app.py
+├── index.html
 ├── service.py
 └── README.md
 ```
