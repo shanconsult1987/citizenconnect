@@ -16,9 +16,21 @@ def submit_request():
     category = input("Service category: ")
     description = input("Request description: ")
 
-    request = add_request(citizen, category, description)
+    priority = input("Priority (Low/Medium/High): ").strip().title()
 
-    print(f"\nRequest submitted successfully. ID: {request['id']}")
+    if not priority:
+        priority = "Medium"
+
+    try:
+        request = add_request(
+            citizen,
+            category,
+            description,
+            priority
+        )
+        print(f"\nRequest submitted successfully. ID: {request['id']}")
+    except ValueError as error:
+        print(f"\nError: {error}")
 
 
 def display_requests():
@@ -35,6 +47,7 @@ def display_requests():
         print(f"Citizen: {request['citizen']}")
         print(f"Category: {request['category']}")
         print(f"Description: {request['description']}")
+        print(f"Priority: {request['priority']}")
         print(f"Status: {request['status']}")
 
 
